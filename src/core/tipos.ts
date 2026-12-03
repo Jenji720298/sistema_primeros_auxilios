@@ -35,6 +35,7 @@ export interface ReglaActivada {
 
 export interface Resultado {
   emergencia: string;
+  emergencia_codigo: string;
   estado: Estado;
   categoria_salida: string;
   codigo_salida: CodigoSalida;

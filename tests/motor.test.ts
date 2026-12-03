@@ -132,3 +132,11 @@ describe("Casos límite del informe", () => {
     expect(evaluarCaso(ejemplo("L7")).codigo_salida).toBe("alta");
   });
 });
+
+describe("Orientación informativa destacada", () => {
+  it("incluye título y pasos numerados", () => {
+    const r = evaluarCaso(ejemplo("Caída leve"));
+    expect(r.orientacion).toContain("\n1.");
+    expect(r.orientacion.split("\n").length).toBeGreaterThan(5);
+  });
+});
