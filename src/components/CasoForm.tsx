@@ -36,6 +36,7 @@ export function CasoForm() {
   const [cargando, setCargando] = useState(false);
 
   const emergencia = KNOWLEDGE.emergencias.find((e) => e.codigo === caso.emergencia);
+  const personalizado = nombreCaso === "Personalizado";
 
   function cambiarEmergencia(codigo: CodigoEmergencia) {
     setCaso(casoVacio(codigo));
@@ -46,7 +47,13 @@ export function CasoForm() {
   function cambiarCaso(nombre: string) {
     setNombreCaso(nombre);
     const encontrado = CASOS_EJEMPLO.find((x) => x.nombre === nombre);
-    if (encontrado) setCaso({ ...encontrado.caso });
+    if (encontrado) {
+      setCaso({ ...encontrado.caso });
+    } else {
+      // "Personalizado": se limpian los datos pero se conserva la emergencia activa.
+      const codigo = caso.emergencia || KNOWLEDGE.emergencias[0].codigo;
+      setCaso(casoVacio(codigo as CodigoEmergencia));
+    }
     limpiar();
   }
 
@@ -94,8 +101,12 @@ export function CasoForm() {
         <div className="grupo ancho">
           <label htmlFor="caso">Caso simulado</label>
           <select id="caso" value={nombreCaso} onChange={(e) => cambiarCaso(e.target.value)}>
-            {CASOS_EJEMPLO.map(({ nombre }) => (
-              <option key={nombre} value={nombre}>{nombre}</option>
+            {KNOWLEDGE.emergencias.map((e) => (
+              <optgroup key={e.codigo} label={e.nombre}>
+                {CASOS_EJEMPLO.filter((x) => x.caso.emergencia === e.codigo).map(({ nombre }) => (
+                  <option key={nombre} value={nombre}>{nombre}</option>
+                ))}
+              </optgroup>
             ))}
             <option value="Personalizado">Personalizado</option>
           </select>
@@ -105,12 +116,16 @@ export function CasoForm() {
           <select
             id="emergencia"
             value={caso.emergencia}
+            disabled={!personalizado}
             onChange={(e) => cambiarEmergencia(e.target.value as CodigoEmergencia)}
           >
             {KNOWLEDGE.emergencias.map((e) => (
               <option key={e.codigo} value={e.codigo}>{e.nombre}</option>
             ))}
           </select>
+          {!personalizado && (
+            <p className="pista">Selecciona «Personalizado» para cambiar la emergencia.</p>
+          )}
         </div>
 
         <div className="columnas">

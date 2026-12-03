@@ -63,6 +63,7 @@ h3 { font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--tenue); }
 .grupo { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.8rem; }
 .grupo.ancho { max-width: 420px; }
 .grupo label { font-size: 0.85rem; font-weight: 600; }
+.pista { margin: 0; font-size: 0.78rem; color: var(--tenue); }
 input[type="text"], input:not([type]), select, textarea {
   width: 100%;
   padding: 0.5rem 0.6rem;
