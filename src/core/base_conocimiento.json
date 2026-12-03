@@ -174,6 +174,5 @@
     "alta": "Orientación de prioridad alta: tratar el caso como urgente dentro del protocolo escolar, activar aviso inmediato a los responsables y coordinar atención médica especializada a la brevedad.",
     "derivacion": "El caso se encuentra fuera del alcance informativo del prototipo. Consulte directamente con personal de salud o con los protocolos oficiales.",
     "insuficiente": "No es posible emitir una orientación completa con los datos disponibles. No se asigna prioridad baja: derive al responsable escolar."
-  },
-  "aviso_permanente": "Apoyo informativo en escenarios simulados. No emite diagnósticos médicos ni sustituye la atención de salud."
+  }
 }

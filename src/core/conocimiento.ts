@@ -45,7 +45,6 @@ export interface BaseConocimiento {
   reglas_difusas: { id: string; condicion: Condicion; consecuente: string }[];
   reglas_seguridad: ReglaSeguridadDef[];
   mensajes: Record<string, string>;
-  aviso_permanente: string;
 }
 
 export const KNOWLEDGE = base as unknown as BaseConocimiento;

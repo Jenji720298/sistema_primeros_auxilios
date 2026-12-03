@@ -74,7 +74,6 @@ export function evaluarCaso(caso: Caso): Resultado {
   const comun = {
     emergencia: emergencia?.nombre ?? "",
     datos_entrada: datosEntrada,
-    aviso: KNOWLEDGE.aviso_permanente,
     reglas_activadas: [] as ReglaActivada[],
     reglas_seguridad: [] as ReglaActivada[],
   };

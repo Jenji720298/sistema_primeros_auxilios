@@ -128,26 +128,21 @@ export function CasoForm() {
           )}
         </div>
 
-        <div className="columnas">
-          <div className="columna">
-            {emergencia?.campos.map((campo) => {
-              const def = KNOWLEDGE.variables[campo];
-              return (
-                <Campo
-                  key={campo}
-                  variable={campo}
-                  etiqueta={ETIQUETAS[campo] ?? campo}
-                  min={def.rango[0]}
-                  max={def.rango[1]}
-                  valor={(caso as unknown as Record<string, number | null>)[campo]}
-                  onChange={(v) => actualizar(campo as keyof Caso, v)}
-                />
-              );
-            })}
-          </div>
-          <div className="columna">
-            <p className="advertencia">{KNOWLEDGE.aviso_permanente}</p>
-          </div>
+        <div className="columna">
+          {emergencia?.campos.map((campo) => {
+            const def = KNOWLEDGE.variables[campo];
+            return (
+              <Campo
+                key={campo}
+                variable={campo}
+                etiqueta={ETIQUETAS[campo] ?? campo}
+                min={def.rango[0]}
+                max={def.rango[1]}
+                valor={(caso as unknown as Record<string, number | null>)[campo]}
+                onChange={(v) => actualizar(campo as keyof Caso, v)}
+              />
+            );
+          })}
         </div>
 
         <button type="submit" disabled={cargando} className="boton-principal">

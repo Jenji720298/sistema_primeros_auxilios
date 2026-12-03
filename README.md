@@ -18,7 +18,7 @@ Stack: **Next.js (TypeScript) + Supabase + Git/Vercel**. No se usa Python en pro
 | RF6 | RS1–RS4 se evalúan antes que el puntaje y que la completitud; fuerzan prioridad alta |
 | RF7 | Derivación para `fuera_de_alcance` y para datos insuficientes (RS5) |
 | RF8 | Cada evaluación se guarda en Supabase: emergencia, datos, reglas, salida y fecha |
-| RF9 | Aviso permanente en la UI y en cada resultado |
+| RF9 | **Retirado a solicitud del usuario**: ya no se muestra el aviso de "no diagnóstico" |
 | RNF1/RNF3 | La propia aplicación web (sin trabajo adicional de interfaz, según indicación) |
 | RNF2 | `trazabilidad` JSON por ejecución |
 | RNF4 | Inferencia en milisegundos; respuesta HTTP inmediata |

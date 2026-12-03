@@ -122,13 +122,6 @@ describe("RF7 / RS5: derivación y datos insuficientes", () => {
   });
 });
 
-describe("RF9: aviso permanente", () => {
-  it("todas las salidas indican que no es un diagnóstico", () => {
-    const r = evaluarCaso(ejemplo("Caída leve"));
-    expect(r.aviso).toContain("No emite diagnósticos");
-  });
-});
-
 describe("Casos límite del informe", () => {
   it("L1 → media; L2, L5 y L7 → alta", () => {
     expect(evaluarCaso(ejemplo("L1")).codigo_salida).toBe("media");

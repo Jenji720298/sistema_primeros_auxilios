@@ -45,7 +45,6 @@ export function Resultado({
           <span>Prioridad difusa: {resultado.puntaje_difuso}/100</span>
         )}
       </div>
-      <p className="advertencia">{resultado.aviso}</p>
       <div className="bloque">
         <h3>Datos ingresados (RF5)</h3>
         <p>{datos.map(([k, v]) => `${k}: ${v}`).join(" · ") || "Sin datos"}</p>

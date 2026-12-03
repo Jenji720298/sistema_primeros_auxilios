@@ -46,7 +46,6 @@ export interface Resultado {
   reglas_activadas: ReglaActivada[];
   reglas_seguridad: ReglaActivada[];
   origen: "mamdani" | "cobertura" | "seguridad" | "derivacion" | "validacion";
-  aviso: string;
 }
 
 export interface RegistroHistorial {
