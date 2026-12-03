@@ -1,5 +1,5 @@
 -- Historial de evaluaciones. RLS: lectura pública, sin escritura desde el cliente.
--- La API (route handler) escribe con SUPABASE_SERVICE_ROLE_KEY, que nunca se expone.
+-- La API (route handler) escribe con SUPABASE_SECRET_KEY (rol service_role), que nunca se expone.
 
 create table if not exists public.evaluaciones (
   id bigint generated always as identity primary key,
@@ -34,4 +34,4 @@ create policy "lectura_publica_evaluaciones"
   using (true);
 
 comment on table public.evaluaciones is
-  'Evaluaciones del sistema experto difuso. Solo lectura pública; escritura vía service_role desde la API.';
+  'Evaluaciones del sistema experto difuso. Solo lectura pública; escritura vía clave secreta (service_role) desde la API.';
