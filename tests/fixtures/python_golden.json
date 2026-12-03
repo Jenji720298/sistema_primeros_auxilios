@@ -1,0 +1,4726 @@
+{
+  "descripcion": "Salidas del motor Python original sobre el barrido entero 0..10 (paso 1)",
+  "fuente": "reference/python/engine.py + knowledge.py (copia sin modificar)",
+  "total_evaluados": 674,
+  "total_omitidos_por_error_original": 657,
+  "casos": [
+    {
+      "gravedad": 0.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 0.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 1.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 2.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 53.33,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 52.89,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 53.19,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 3.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 53.22,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 53.22,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 53.22,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 53.22,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 53.22,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 4.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 70.45,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 0.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 0.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 0.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 0.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 0.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 1.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 1.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 1.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 1.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 1.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 2.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 2.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 2.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 2.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 2.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 3.0,
+      "evolucion": 0.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 3.0,
+      "evolucion": 1.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 3.0,
+      "evolucion": 2.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 3.0,
+      "evolucion": 3.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 3.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 0.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 1.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 2.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 3.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 4.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 5.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 6.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 7.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 8.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 9.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 4.0,
+      "evolucion": 10.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 4.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 4.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 5.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 0.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 0.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 0.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 0.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 0.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 1.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 1.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 1.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 1.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 1.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 2.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 2.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 2.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 2.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 2.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 3.0,
+      "evolucion": 0.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 3.0,
+      "evolucion": 1.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 3.0,
+      "evolucion": 2.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 3.0,
+      "evolucion": 3.0,
+      "puntaje": 53.25,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 3.0,
+      "evolucion": 4.0,
+      "puntaje": 53.06,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 0.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 1.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 2.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 3.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 4.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 5.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 6.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 7.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 8.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 9.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 4.0,
+      "evolucion": 10.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 4.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 0.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 1.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 2.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 3.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 4.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 53.28,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 6.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 0.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 1.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 2.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 3.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 4.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 8.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 9.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 0.0,
+      "evolucion": 10.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 0.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 1.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 2.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 3.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 4.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 8.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 9.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 1.0,
+      "evolucion": 10.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 0.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 1.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 2.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 3.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 4.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 8.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 9.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 2.0,
+      "evolucion": 10.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 0.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 1.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 2.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 3.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 4.0,
+      "puntaje": 52.96,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 8.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 9.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 3.0,
+      "evolucion": 10.0,
+      "puntaje": 83.72,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 0.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 1.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 2.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 3.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 4.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 4.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 0.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 1.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 2.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 3.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 4.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 0.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 1.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 2.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 3.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 4.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 65.95,
+      "categoria": "Intermedia"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 7.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 0.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 0.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 0.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 1.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 1.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 1.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 2.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 2.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 2.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 3.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 3.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 3.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 4.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 8.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 0.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 0.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 0.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 1.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 1.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 1.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 2.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 2.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 2.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 3.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 3.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 3.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 4.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 9.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 0.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 0.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 0.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 1.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 1.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 1.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 2.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 2.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 2.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 3.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 3.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 3.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 4.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 5.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 0.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 1.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 2.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 3.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 4.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 5.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 6.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 7.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 8.0,
+      "puntaje": 85.29,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 6.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 0.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 1.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 2.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 3.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 4.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 5.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 6.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 7.0,
+      "puntaje": 83.95,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 8.0,
+      "puntaje": 84.86,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 7.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 8.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 9.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 0.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 1.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 2.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 3.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 4.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 5.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 6.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 7.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 8.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 9.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    },
+    {
+      "gravedad": 10.0,
+      "riesgo": 10.0,
+      "evolucion": 10.0,
+      "puntaje": 85.91,
+      "categoria": "Prioritaria"
+    }
+  ]
+}
