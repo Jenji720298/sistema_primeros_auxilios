@@ -129,7 +129,24 @@ export function CasoForm() {
           )}
         </div>
 
-        {caso.emergencia && IMAGENES_EMERGENCIA[caso.emergencia] && (
+        <section className="alcance">
+          <label className="casilla">
+            <input
+              type="checkbox"
+              checked={caso.fuera_de_alcance}
+              onChange={(e) => actualizar("fuera_de_alcance", e.target.checked)}
+            />
+            <span>
+              <strong>Caso fuera de alcance (RF7)</strong>
+              <span className="tenue">
+                Marcar cuando se solicite un diagnóstico o una prescripción médica.
+                No cambia la emergencia seleccionada y deriva el caso sin inferencia difusa.
+              </span>
+            </span>
+          </label>
+        </section>
+
+        {!caso.fuera_de_alcance && caso.emergencia && IMAGENES_EMERGENCIA[caso.emergencia] && (
           <section className="guia-visual">
             <img
               src={IMAGENES_EMERGENCIA[caso.emergencia].src}

@@ -61,8 +61,4 @@ export const CASOS_EJEMPLO: { nombre: string; caso: Caso }[] = [
     nombre: "Datos faltantes (RS5: derivar, nunca baja)",
     caso: caso({ emergencia: "caida", dolor: null, deformidad_hinchazon: 2, movimiento: 8 }),
   },
-  {
-    nombre: "Fuera de alcance (RF7)",
-    caso: caso({ emergencia: "intoxicacion", fuera_de_alcance: true }),
-  },
 ];

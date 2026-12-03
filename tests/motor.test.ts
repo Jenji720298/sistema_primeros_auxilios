@@ -109,7 +109,9 @@ describe("RF6: reglas de seguridad independientes del puntaje", () => {
 
 describe("RF7 / RS5: derivación y datos insuficientes", () => {
   it("fuera de alcance se deriva", () => {
-    const r = evaluarCaso(ejemplo("Fuera de alcance"));
+    const r = evaluarCaso(
+      caso({ emergencia: "intoxicacion", fuera_de_alcance: true }),
+    );
     expect(r.estado).toBe("FUERA_DE_ALCANCE");
     expect(r.puntaje_difuso).toBeNull();
   });
