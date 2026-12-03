@@ -5,23 +5,48 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Caso, RegistroHistorial, Resultado } from "@/core/tipos";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+// La URL del proyecto suele copiarse con /rest/v1/; createClient necesita la raíz.
+const urlCruda = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const url = urlCruda
+  ? urlCruda.replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "")
+  : undefined;
 
-let cliente: SupabaseClient | null = null;
+// Nombres actuales de Supabase; se aceptan los legacy como alternativa.
+const publishableKey =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const secretKey =
+  process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-function obtenerCliente(): SupabaseClient | null {
-  if (!url || !serviceKey) return null;
-  if (!cliente) {
-    cliente = createClient(url, serviceKey, {
+let publico: SupabaseClient | null = null;
+let admin: SupabaseClient | null = null;
+
+function clientePublico(): SupabaseClient | null {
+  if (!url || !publishableKey) return null;
+  if (!publico) {
+    publico = createClient(url, publishableKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   }
-  return cliente;
+  return publico;
+}
+
+function clienteAdmin(): SupabaseClient | null {
+  if (!url || !secretKey) return null;
+  if (!admin) {
+    admin = createClient(url, secretKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
+  return admin;
 }
 
 export function modoAlmacenamiento(): "supabase" | "demo" {
-  return url && serviceKey ? "supabase" : "demo";
+  return url && publishableKey ? "supabase" : "demo";
+}
+
+export function puedeEscribir(): boolean {
+  return Boolean(url && secretKey);
 }
 
 export interface EstadoGuardado {
@@ -35,13 +60,15 @@ export async function guardarEvaluacion(
   caso: Caso,
   observador: string,
 ): Promise<EstadoGuardado> {
-  const supabase = obtenerCliente();
+  const supabase = clienteAdmin();
   const modo = modoAlmacenamiento();
   if (!supabase) {
     return {
       guardado: false,
       modo,
-      error: "Supabase no configurado: la evaluación no se guardó (modo demo).",
+      error:
+        "Falta SUPABASE_SECRET_KEY en el servidor (clave secreta); " +
+        "la evaluación no se guardó. La clave publishable solo permite lectura.",
     };
   }
 
@@ -76,7 +103,7 @@ export interface RespuestaHistorial {
 export async function listarEvaluaciones(
   limite = 100,
 ): Promise<RespuestaHistorial> {
-  const supabase = obtenerCliente();
+  const supabase = clientePublico();
   const modo = modoAlmacenamiento();
   if (!supabase) {
     return {

@@ -34,12 +34,15 @@ Sin `.env.local` la app funciona en **modo demo**: evalúa casos pero no guarda 
 1. Crea un proyecto en Supabase.
 2. Ejecuta `supabase/migrations/0001_evaluaciones.sql` en el SQL Editor.
 3. Copia `.env.example` a `.env.local` y completa:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` (solo servidor; **nunca** con prefijo `NEXT_PUBLIC_`)
+   - `NEXT_PUBLIC_SUPABASE_URL` — raíz del proyecto, **sin** `/rest/v1/`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`) — segura para el navegador
+   - `SUPABASE_SECRET_KEY` (`sb_secret_...`) — **solo servidor**, nunca con prefijo `NEXT_PUBLIC_` y nunca en Git
 
 La política RLS permite **SELECT público** y no permite INSERT/UPDATE/DELETE desde el
-cliente. Las escrituras las hace el route handler con `service_role`.
+cliente. Las escrituras las hace el route handler con la clave secreta. Si solo está
+la clave publishable, el historial se lee pero los registros no se guardan (la respuesta
+indica el motivo). La clave secreta debe añadirla el usuario en su entorno local; no se
+comparte por chat ni se versiona.
 
 ## Vercel
 
