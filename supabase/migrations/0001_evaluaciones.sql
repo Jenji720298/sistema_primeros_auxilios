@@ -26,6 +26,10 @@ create index if not exists evaluaciones_fecha_hora_idx
 
 alter table public.evaluaciones enable row level security;
 
+-- RLS no sustituye a los privileges de tabla: Postgres evalúa GRANT antes que la política.
+grant select on table public.evaluaciones to anon, authenticated;
+grant insert, select on table public.evaluaciones to service_role;
+
 -- Público, solo lectura. No hay políticas INSERT/UPDATE/DELETE para anon/authenticated.
 drop policy if exists "lectura_publica_evaluaciones" on public.evaluaciones;
 create policy "lectura_publica_evaluaciones"
