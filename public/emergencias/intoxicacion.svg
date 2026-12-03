@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Intoxicación">
+  <rect width="64" height="64" rx="14" fill="#e7f5ec"/>
+  <path d="M32 13 L56 52 H8 Z" fill="#f4b400"/>
+  <path d="M32 24 V39" stroke="#1d2733" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="46" r="2.7" fill="#1d2733"/>
+  <path d="M18 22 q-5 -6 0 -12 M25 18 q-4 -5 0 -10" fill="none" stroke="#5b6b7b" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

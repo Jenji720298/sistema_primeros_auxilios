@@ -86,7 +86,11 @@ export interface RespuestaHistorial {
   error?: string;
 }
 
-export async function listarEvaluaciones(limite = 100): Promise<RespuestaHistorial> {
+export async function listarEvaluaciones(
+  limite = 100,
+  desde?: string,
+  hasta?: string,
+): Promise<RespuestaHistorial> {
   const supabase = clientePublico();
   const modo = modoAlmacenamiento();
   if (!supabase) {
@@ -97,11 +101,16 @@ export async function listarEvaluaciones(limite = 100): Promise<RespuestaHistori
     };
   }
 
-  const { data, error } = await supabase
+  let consulta = supabase
     .from("evaluaciones")
     .select("id, fecha_hora, emergencia, estado, categoria_salida, puntaje_difuso, datos_caso, reglas_activadas, orientacion, justificacion, trazabilidad")
     .order("fecha_hora", { ascending: false })
     .limit(limite);
+
+  if (desde) consulta = consulta.gte("fecha_hora", `${desde}T00:00:00`);
+  if (hasta) consulta = consulta.lte("fecha_hora", `${hasta}T23:59:59`);
+
+  const { data, error } = await consulta;
 
   if (error) return { modo, filas: [], error: error.message };
   return { modo, filas: (data ?? []) as RegistroHistorial[] };

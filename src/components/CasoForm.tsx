@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CASOS_EJEMPLO } from "@/core/casosEjemplo";
 import { KNOWLEDGE } from "@/core/conocimiento";
+import { GUIAS_CAMPOS, GUIA_GENERAL, IMAGENES_EMERGENCIA, type GuiaCampo } from "@/core/guiasCampo";
 import type { Caso, CodigoEmergencia, Resultado } from "@/core/tipos";
 import { Resultado as VistaResultado, type EstadoGuardado } from "./Resultado";
 
@@ -128,6 +129,22 @@ export function CasoForm() {
           )}
         </div>
 
+        {caso.emergencia && IMAGENES_EMERGENCIA[caso.emergencia] && (
+          <section className="guia-visual">
+            <img
+              src={IMAGENES_EMERGENCIA[caso.emergencia].src}
+              alt={IMAGENES_EMERGENCIA[caso.emergencia].alt}
+              width={80}
+              height={80}
+            />
+            <div>
+              <strong>{emergencia?.nombre}</strong>
+              <p>{IMAGENES_EMERGENCIA[caso.emergencia].descripcion}</p>
+              <p className="tenue">{GUIA_GENERAL.texto}</p>
+            </div>
+          </section>
+        )}
+
         <div className="columna">
           {emergencia?.campos.map((campo) => {
             const def = KNOWLEDGE.variables[campo];
@@ -139,6 +156,7 @@ export function CasoForm() {
                 min={def.rango[0]}
                 max={def.rango[1]}
                 valor={(caso as unknown as Record<string, number | null>)[campo]}
+                guia={GUIAS_CAMPOS[campo]}
                 onChange={(v) => actualizar(campo as keyof Caso, v)}
               />
             );
@@ -162,6 +180,7 @@ function Campo({
   min,
   max,
   valor,
+  guia,
   onChange,
 }: {
   variable: string;
@@ -169,6 +188,7 @@ function Campo({
   min: number;
   max: number;
   valor: number | null;
+  guia?: GuiaCampo;
   onChange: (valor: number | null) => void;
 }) {
   const sinDato = valor === null;
@@ -195,6 +215,13 @@ function Campo({
         disabled={sinDato}
         onChange={(e) => onChange(Number(e.target.value))}
       />
+      {guia && (
+        <details className="ayuda">
+          <summary>¿Qué debo ingresar aquí?</summary>
+          <p>{guia.pregunta}</p>
+          <p className="tenue">{guia.referencia}</p>
+        </details>
+      )}
     </div>
   );
 }
