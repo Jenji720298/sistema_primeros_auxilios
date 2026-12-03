@@ -1,83 +1,79 @@
-# Sistema Experto Difuso — versión web
+# Sistema Experto Difuso — versión web (alineada al informe)
 
-Versión web modular del prototipo de apoyo informativo en primeros auxilios escolares.
-**Stack:** Next.js (TypeScript) en Vercel + Supabase (Postgres) + Git.
-**El motor Python original queda intacto** en `reference/python/` como fuente de verdad
-histórica y para generar los fixtures de equivalencia.
+Implementación web del sistema descrito en *Informe de Sistemas Inteligentes*:
+**4 emergencias, 12 variables de entrada, 11 reglas difusas y 5 reglas de seguridad**,
+con Mamdani, explicación con grados de activación y registro de ejecuciones.
+
+Stack: **Next.js (TypeScript) + Supabase + Git/Vercel**. No se usa Python en producción.
+
+## Requerimientos del informe y dónde se atienden
+
+| Req. | Implementación |
+|---|---|
+| RF1 | Selector de emergencia (`caida`, `herida`, `golpe_cabeza`, `intoxicacion`) en `src/core/base_conocimiento.json` y en el formulario |
+| RF2 | Validación de campos obligatorios y rangos en `src/app/api/evaluar/route.ts` (0–10; personas 0–30) |
+| RF3 | Motor Mamdani en `src/core/motor.ts` (AND=mín, OR=máx, defuzzificación por centroide con remuestreo) |
+| RF4 | Salidas `Baja`, `Media`, `Alta` según puntaje 0–100 |
+| RF5 | `justificacion` y `trazabilidad` incluyen datos, reglas activadas y **grado de activación** |
+| RF6 | RS1–RS4 se evalúan antes que el puntaje y que la completitud; fuerzan prioridad alta |
+| RF7 | Derivación para `fuera_de_alcance` y para datos insuficientes (RS5) |
+| RF8 | Cada evaluación se guarda en Supabase: emergencia, datos, reglas, salida y fecha |
+| RF9 | Aviso permanente en la UI y en cada resultado |
+| RNF1/RNF3 | La propia aplicación web (sin trabajo adicional de interfaz, según indicación) |
+| RNF2 | `trazabilidad` JSON por ejecución |
+| RNF4 | Inferencia en milisegundos; respuesta HTTP inmediata |
+| RNF5 | **No se almacena identificador de evaluador ni dato personal** |
+| RNF6 | Reglas y funciones de pertenencia en `src/core/base_conocimiento.json`, archivo separado y editable |
 
 ## Estructura
 
 ```
-src/core/          Dominio puro: tipos, base de conocimiento, motor Mamdani, casos ejemplo
-src/adapters/      Persistencia (Supabase). Sin credenciales funciona en modo demo
-src/app/api/       Endpoints: POST /api/evaluar, GET /api/historial
-src/app/           Páginas: formulario e historial
-src/components/    Componentes de UI
-tests/             Pruebas del motor + fixtures generados con el motor Python original
-supabase/migrations/  Esquema y políticas RLS
-reference/         Copia del prototipo original (no se despliega)
+src/core/base_conocimiento.json    ← base de conocimiento editable (RNF6)
+src/core/conocimiento.ts           ← carga del JSON y helpers
+src/core/motor.ts                  ← inferencia, seguridad, derivación, explicación
+src/core/difuso.ts                 ← trimf/trapmf/interpolación/centroide
+src/core/casosEjemplo.ts           ← 4 emergencias + casos límite L1, L2, L5, L7
+src/adapters/supabase.ts           ← persistencia (RF8)
+src/app/api/                       ← POST /api/evaluar, GET /api/historial
+src/components/                    ← formulario y resultado
+tests/motor.test.ts                ← 11 pruebas de los requerimientos
+supabase/migrations/               ← 0001 (tabla/RLS) y 0002 (campos del informe)
+reference/                         ← prototipo Python anterior (solo referencia histórica)
+tests/fixtures/python_golden.json  ← fixtures del prototipo anterior, ya no los usa el test actual
 ```
 
-## Puesta en marcha local
+## Puesta en marcha
 
 ```powershell
 npm install
+npm test           # 11 pruebas
 npm run dev        # http://localhost:3000
-npm test           # 13 pruebas, incluye 674 casos dorados del motor original
 npm run build
 ```
 
-Sin `.env.local` la app funciona en **modo demo**: evalúa casos pero no guarda historial.
-
 ## Supabase
 
-1. Crea un proyecto en Supabase.
-2. Ejecuta `supabase/migrations/0001_evaluaciones.sql` en el SQL Editor.
-3. Copia `.env.example` a `.env.local` y completa:
-   - `NEXT_PUBLIC_SUPABASE_URL` — raíz del proyecto, **sin** `/rest/v1/`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`) — segura para el navegador
-   - `SUPABASE_SECRET_KEY` (`sb_secret_...`) — **solo servidor**, nunca con prefijo `NEXT_PUBLIC_` y nunca en Git
+1. Ejecutar `supabase/migrations/0001_evaluaciones.sql` (tabla + RLS de lectura pública).
+2. Ejecutar `supabase/migrations/0002_requerimientos_informe.sql` (campos nuevos y grants).
+3. `.env.local` (ignorado por Git):
+   - `NEXT_PUBLIC_SUPABASE_URL` (raíz, sin `/rest/v1/`)
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`)
+   - `SUPABASE_SECRET_KEY` (`sb_secret_...`, solo servidor)
 
-La política RLS permite **SELECT público** y no permite INSERT/UPDATE/DELETE desde el
-cliente. Las escrituras las hace el route handler con la clave secreta. Si solo está
-la clave publishable, el historial se lee pero los registros no se guardan (la respuesta
-indica el motivo). La clave secreta debe añadirla el usuario en su entorno local; no se
-comparte por chat ni se versiona.
+Si solo está la clave publishable, la app evalúa pero no guarda; la respuesta lo indica.
 
-## Vercel
+## Decisiones documentadas
 
-- Importar el repositorio desde GitHub; framework preset: Next.js.
-- Configurar las tres variables de entorno anteriores en el proyecto de Vercel.
-- No se necesita Python en producción: el motor está en TypeScript.
+- Se mantienen **exactamente 16 reglas** (11 difusas + 5 de seguridad), como en el informe.
+  Para corregir L1, L2, L5 y L7 se ajustaron las **funciones de pertenencia** (no se añadieron
+  reglas nuevas): `dolor.leve = [0,0,2,3.5]` y `sintomas_respiratorios.leves = [0.5,1.5,5.5,7]`.
+- RS5 se implementa como "datos insuficientes → derivación, nunca prioridad baja" (RF7).
+- Se eliminó el campo `observador` del formulario y de la base de datos por RNF5.
+- El informe no incluye la matriz de los 30 casos ni sus orientaciones de referencia
+  completas; la verificación usa los cuatro casos límite que sí describe (L1, L2, L5 y L7)
+  más un barrido de todas las emergencias. **No se ha realizado validación clínica.**
 
-## Correcciones respecto al prototipo original
+## Advertencia
 
-1. **Clave de mensaje:** el original hacía `"Básica".lower() == "básica"` y buscaba la
-   clave `"basica"` → `KeyError`. Aquí las claves son canónicas (`basica`,
-   `intermedia`, `prioritaria`).
-2. **Cobertura de reglas:** había combinaciones (p. ej. gravedad 9 / riesgo 1 /
-   evolución 1) donde ninguna regla disparaba y la app fallaba. Se añade una regla de
-   cobertura explícita: si no dispara ninguna regla original, se clasifica con umbrales
-   documentados en `categoriaRespaldo()` y se defuzzifica el consecuente puro
-   (17.98 / 53.33 / 85.91). La trazabilidad indica `origen=cobertura`.
-   Decisión: evolución súbita con gravedad y riesgo bajos ⇒ **Intermedia**; para
-   **Prioritaria** se requiere gravedad o riesgo alto.
-3. **Prioridad de seguridad:** las reglas `SEG-01`/`SEG-02` se evalúan **antes** de la
-   validación de datos faltantes. Antes, una señal crítica con gravedad ausente devolvía
-   "Información insuficiente".
-
-## Verificación de la equivalencia
-
-`reference/generar_fixtures.py` ejecuta el motor Python original sobre las 1.331
-combinaciones enteras 0..10 y guarda las 674 que el original evalúa sin error.
-`tests/motor.test.ts` exige que el motor TypeScript produzca **el mismo puntaje y
-categoría** en esas 674 combinaciones, más un barrido completo de 9.261 puntos
-(paso 0.5) sin errores. El puerto replica incluso el remuestreo del universo de salida
-que hace `skfuzzy` al añadir los puntos de cruce de cada activación.
-
-Para regenerar los fixtures (necesita Python con `numpy` y `scikit-fuzzy`):
-
-```powershell
-$env:PYTHONPATH = "<ruta a sistema_auxilios_difuso\.venv\Lib\site-packages>"
-python reference/generar_fixtures.py
-```
+Prototipo académico para escenarios simulados. No emite diagnósticos médicos ni sustituye
+la atención de salud. Requiere validación clínica antes de cualquier uso real.

@@ -1,17 +1,15 @@
 /**
- * Adaptador de persistencia. Aísla Supabase del resto de la aplicación.
- * Sin credenciales la app funciona en modo demo: evalúa, pero no guarda.
+ * Adaptador de persistencia (RF8). Aísla Supabase del resto de la aplicación.
+ * RNF5: no se almacena ningún identificador personal; el observador se eliminó.
+ * Sin credenciales la app evalúa en modo demo, pero no guarda.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Caso, RegistroHistorial, Resultado } from "@/core/tipos";
+import type { RegistroHistorial, Resultado } from "@/core/tipos";
 
-// La URL del proyecto suele copiarse con /rest/v1/; createClient necesita la raíz.
 const urlCruda = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const url = urlCruda
   ? urlCruda.replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "")
   : undefined;
-
-// Nombres actuales de Supabase; se aceptan los legacy como alternativa.
 const publishableKey =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -45,21 +43,13 @@ export function modoAlmacenamiento(): "supabase" | "demo" {
   return url && publishableKey ? "supabase" : "demo";
 }
 
-export function puedeEscribir(): boolean {
-  return Boolean(url && secretKey);
-}
-
 export interface EstadoGuardado {
   guardado: boolean;
   modo: "supabase" | "demo";
   error?: string;
 }
 
-export async function guardarEvaluacion(
-  resultado: Resultado,
-  caso: Caso,
-  observador: string,
-): Promise<EstadoGuardado> {
+export async function guardarEvaluacion(resultado: Resultado): Promise<EstadoGuardado> {
   const supabase = clienteAdmin();
   const modo = modoAlmacenamiento();
   if (!supabase) {
@@ -67,24 +57,18 @@ export async function guardarEvaluacion(
       guardado: false,
       modo,
       error:
-        "Falta SUPABASE_SECRET_KEY en el servidor (clave secreta); " +
-        "la evaluación no se guardó. La clave publishable solo permite lectura.",
+        "Falta SUPABASE_SECRET_KEY en el servidor; la evaluación no se guardó. " +
+        "La clave publishable solo permite lectura.",
     };
   }
 
   const { error } = await supabase.from("evaluaciones").insert({
-    observador: observador || "ANON",
-    id_caso: resultado.id_caso,
-    tipo_caso: resultado.tipo_caso,
+    emergencia: resultado.emergencia,
     estado: resultado.estado,
     categoria_salida: resultado.categoria_salida,
     puntaje_difuso: resultado.puntaje_difuso,
-    gravedad: caso.gravedad,
-    riesgo: caso.riesgo,
-    evolucion: caso.evolucion,
-    senal_critica: caso.senal_critica,
-    exposicion_ambiente: caso.exposicion_ambiente,
-    fuera_de_alcance: caso.fuera_de_alcance,
+    datos_caso: resultado.datos_entrada,
+    reglas_activadas: resultado.reglas_activadas,
     orientacion: resultado.orientacion,
     justificacion: resultado.justificacion,
     trazabilidad: resultado.trazabilidad,
@@ -100,9 +84,7 @@ export interface RespuestaHistorial {
   error?: string;
 }
 
-export async function listarEvaluaciones(
-  limite = 100,
-): Promise<RespuestaHistorial> {
+export async function listarEvaluaciones(limite = 100): Promise<RespuestaHistorial> {
   const supabase = clientePublico();
   const modo = modoAlmacenamiento();
   if (!supabase) {
@@ -115,7 +97,7 @@ export async function listarEvaluaciones(
 
   const { data, error } = await supabase
     .from("evaluaciones")
-    .select("*")
+    .select("id, fecha_hora, emergencia, estado, categoria_salida, puntaje_difuso, datos_caso, reglas_activadas, orientacion, justificacion, trazabilidad")
     .order("fecha_hora", { ascending: false })
     .limit(limite);
 

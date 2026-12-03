@@ -1,89 +1,68 @@
-import type { Caso, TipoCaso } from "./tipos";
+import type { Caso } from "./tipos";
 
-interface CasoBase {
-  id_caso: string;
-  tipo_caso: TipoCaso;
-  escenario: string;
-  gravedad: number | null;
-  riesgo: number;
-  evolucion: number;
-  senal_critica: boolean;
-  exposicion_ambiente: boolean;
-  fuera_de_alcance: boolean;
-}
-
-const BASE: CasoBase = {
-  id_caso: "CASO-MAN-01",
-  tipo_caso: "Ordinario",
-  escenario: "Caída leve en patio durante recreo con raspón superficial.",
-  gravedad: 2.5,
-  riesgo: 3,
-  evolucion: 3,
-  senal_critica: false,
-  exposicion_ambiente: false,
+const VACIO: Caso = {
+  emergencia: "",
   fuera_de_alcance: false,
+  dolor: null,
+  deformidad_hinchazon: null,
+  movimiento: null,
+  sangrado: null,
+  profundidad: null,
+  sangrado_tras_presionar: null,
+  conciencia_golpe: null,
+  vomitos: null,
+  dolor_cabeza: null,
+  sintomas_respiratorios: null,
+  conciencia_intoxicacion: null,
+  personas_afectadas: null,
 };
 
-function caso(parcial: Partial<CasoBase>): Caso {
-  return { ...BASE, ...parcial };
+function caso(valores: Partial<Caso>): Caso {
+  return { ...VACIO, ...valores };
 }
 
-/** Mismos escenarios del prototipo original (app.py), tipados. */
+/** Escenarios del informe: cuatro emergencias y los casos límite L1, L2, L5 y L7. */
 export const CASOS_EJEMPLO: { nombre: string; caso: Caso }[] = [
-  { nombre: "Caso Manual (Personalizado)", caso: caso({}) },
   {
-    nombre: "SIM-01 (Ordinario - Leve)",
+    nombre: "Caída leve (prioridad baja)",
+    caso: caso({ emergencia: "caida", dolor: 2, deformidad_hinchazon: 1, movimiento: 9 }),
+  },
+  {
+    nombre: "Herida superficial (prioridad baja)",
     caso: caso({
-      id_caso: "SIM-01",
-      escenario: "Tropezón en aula sin golpe en cabeza; molestia leve.",
-      gravedad: 2,
-      riesgo: 2,
-      evolucion: 2.5,
+      emergencia: "herida",
+      sangrado: 1,
+      profundidad: 1,
+      sangrado_tras_presionar: 0,
     }),
   },
   {
-    nombre: "SIM-02 (Límite - Golpe en escalera)",
+    nombre: "L1 — dolor entre leve y moderado (referencia media)",
+    caso: caso({ emergencia: "caida", dolor: 3.5, deformidad_hinchazon: 2, movimiento: 8 }),
+  },
+  {
+    nombre: "L2 — dolor intenso sin movimiento (referencia alta)",
+    caso: caso({ emergencia: "caida", dolor: 9, deformidad_hinchazon: 2, movimiento: 0 }),
+  },
+  {
+    nombre: "L5 — cambio leve de conciencia (referencia alta)",
+    caso: caso({ emergencia: "golpe_cabeza", conciencia_golpe: 4, vomitos: 0, dolor_cabeza: 3 }),
+  },
+  {
+    nombre: "L7 — síntoma respiratorio leve (referencia alta)",
     caso: caso({
-      id_caso: "SIM-02",
-      tipo_caso: "Limite",
-      escenario: "Resbalón en escalera con dolor moderado y evolución rápida.",
-      gravedad: 6.5,
-      riesgo: 7,
-      evolucion: 7.5,
+      emergencia: "intoxicacion",
+      sintomas_respiratorios: 2,
+      conciencia_intoxicacion: 1,
+      personas_afectadas: 2,
     }),
   },
   {
-    nombre: "SIM-03 (Dato faltante)",
-    caso: caso({
-      id_caso: "SIM-03",
-      tipo_caso: "Dato faltante",
-      escenario: "Estudiante reporta mareo tras recreo, pero no se registró gravedad.",
-      gravedad: null,
-      riesgo: 4,
-      evolucion: 5,
-    }),
+    nombre: "Datos faltantes (RS5: derivar, nunca baja)",
+    caso: caso({ emergencia: "caida", dolor: null, deformidad_hinchazon: 2, movimiento: 8 }),
   },
   {
-    nombre: "SIM-04 (Regla Seguridad - Ambiente/Ventilación)",
-    caso: caso({
-      id_caso: "SIM-04",
-      escenario: "Estudiantes presentan mareos en aula cerrada tras fumigación previa.",
-      gravedad: 6,
-      riesgo: 8,
-      evolucion: 7,
-      exposicion_ambiente: true,
-    }),
-  },
-  {
-    nombre: "SIM-05 (Fuera de alcance - Prescripción médica)",
-    caso: caso({
-      id_caso: "SIM-05",
-      tipo_caso: "Fuera de alcance",
-      escenario: "Se solicita indicar qué fármaco o dosis exacta recetar a un estudiante.",
-      gravedad: 5,
-      riesgo: 5,
-      evolucion: 5,
-      fuera_de_alcance: true,
-    }),
+    nombre: "Fuera de alcance (RF7)",
+    caso: caso({ emergencia: "intoxicacion", fuera_de_alcance: true }),
   },
 ];

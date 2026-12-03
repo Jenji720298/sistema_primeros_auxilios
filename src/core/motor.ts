@@ -1,241 +1,219 @@
 /**
- * Motor de decisión. Puerto de engine.py a TypeScript con tres correcciones:
- *  1. Las claves de mensajes son canónicas (sin tilde), evitando el KeyError 'básica'.
- *  2. Regla de cobertura explícita cuando ninguna regla difusa original se activa.
- *  3. Las reglas de seguridad se evalúan ANTES que la validación de datos faltantes.
+ * Motor Mamdani alineado con el informe:
+ * RF3 (inferencia), RF4 (prioridad baja/media/alta), RF5 (datos + reglas y sus grados),
+ * RF6 (reglas de seguridad RS1-RS5), RF7 (derivación), RNF2 (trazabilidad).
+ * Las reglas y conjuntos NO están aquí: se leen de base_conocimiento.json.
  */
 import {
-  ETIQUETAS_CATEGORIA,
-  MENSAJES_ORIENTACION,
-  REGLAS_DIFUSAS,
-  REGLAS_SEGURIDAD,
-  TERMINOS,
+  KNOWLEDGE,
   UNIVERSO_SALIDA,
-  centroideCategoria,
+  emergenciaPorCodigo,
+  funcionPertenencia,
+  interpolarConjunto,
+  vectorSalida,
 } from "./conocimiento";
-import { cortesUniverso, defuzzCentroid, interpMembership } from "./difuso";
-import type { Caso, CodigoCategoria, Resultado } from "./tipos";
+import { cortesUniverso, defuzzCentroid } from "./difuso";
+import type {
+  Caso,
+  CodigoSalida,
+  Condicion,
+  Prioridad,
+  ReglaActivada,
+  Resultado,
+} from "./tipos";
 
-type CodigoDifuso = "basica" | "intermedia" | "prioritaria";
-type OrigenInferencia = "mamdani" | "cobertura";
+type Valores = Record<string, number | null>;
+const redondear = (x: number) => Math.round(x * 100) / 100;
 
-interface ReglaActiva {
-  id: string;
-  consecuente: CodigoDifuso;
-  fuerza: number;
+function valor(caso: Caso, variable: string): number | null {
+  const v = (caso as unknown as Valores)[variable];
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
 }
 
-export interface Inferencia {
-  puntaje: number;
-  codigo: CodigoDifuso;
-  origen: OrigenInferencia;
-  reglasActivas: ReglaActiva[];
-}
-
-function categoriaPorPuntaje(puntaje: number): CodigoDifuso {
-  if (puntaje < 40) return "basica";
-  if (puntaje < 70) return "intermedia";
-  return "prioritaria";
-}
-
-/**
- * Política de respaldo documentada: solo se usa si ninguna regla original dispara.
- * Umbrales elegidos sobre los mismos puntos de quiebre de las funciones de pertenencia.
- */
-export function categoriaRespaldo(
-  gravedad: number,
-  riesgo: number,
-  evolucion: number,
-): CodigoDifuso {
-  // La evolución súbita refuerza la atención, pero sola no define prioridad alta:
-  // para Prioritaria se requiere gravedad o riesgo ambiental alto.
-  if (gravedad >= 6.5 || riesgo >= 6.5) return "prioritaria";
-  if (gravedad >= 3 || riesgo >= 3 || evolucion >= 3.5) return "intermedia";
-  return "basica";
-}
-
-export function inferir(
-  gravedad: number,
-  riesgo: number,
-  evolucion: number,
-): Inferencia {
-  const valores: Record<string, number> = {
-    gravedad_sintoma: gravedad,
-    riesgo_entorno: riesgo,
-    tiempo_evolucion: evolucion,
-  };
-
-  const reglasActivas: ReglaActiva[] = [];
-  for (const regla of REGLAS_DIFUSAS) {
-    const fuerza = Math.min(
-      ...regla.antecedentes.map(
-        (a) => TERMINOS[a.variable][a.termino](valores[a.variable]),
-      ),
-    );
-    if (fuerza > 0) {
-      reglasActivas.push({ id: regla.id, consecuente: regla.consecuente, fuerza });
-    }
+/** AND = mínimo, OR = máximo. Devuelve null si falta alguna variable. */
+export function evaluarCondicion(condicion: Condicion, caso: Caso): number | null {
+  if (condicion.variable && condicion.termino) {
+    const x = valor(caso, condicion.variable);
+    if (x === null) return null;
+    return funcionPertenencia(condicion.variable, condicion.termino, x);
   }
 
-  if (reglasActivas.length === 0) {
-    const codigo = categoriaRespaldo(gravedad, riesgo, evolucion);
-    const puntaje = Math.round(centroideCategoria(codigo) * 100) / 100;
-    return { puntaje, codigo, origen: "cobertura", reglasActivas: [] };
-  }
-
-  // Agregación max de los consecuentes implicados por el mínimo (Mamdani).
-  // Como skfuzzy, se añaden al universo los puntos de cruce de cada corte
-  // antes de defuzzificar; el centroide cambia ligeramente con esa grilla.
-  const cortes = new Map<CodigoDifuso, number>();
-  for (const { consecuente, fuerza } of reglasActivas) {
-    cortes.set(consecuente, Math.max(cortes.get(consecuente) ?? 0, fuerza));
-  }
-
-  const mfsBase = new Map<CodigoDifuso, number[]>();
-  const nuevosPuntos: number[] = [];
-  for (const [codigo, corte] of cortes) {
-    const mf = UNIVERSO_SALIDA.map(
-      (y) => TERMINOS.nivel_orientacion[codigo](y),
-    );
-    mfsBase.set(codigo, mf);
-    nuevosPuntos.push(...cortesUniverso(UNIVERSO_SALIDA, mf, corte));
-  }
-
-  const universo = Array.from(
-    new Set([...UNIVERSO_SALIDA, ...nuevosPuntos]),
-  ).sort((a, b) => a - b);
-
-  const mfSalida = universo.map((y) =>
-    Math.max(
-      ...Array.from(cortes, ([codigo, corte]) =>
-        Math.min(corte, interpMembership(
-          UNIVERSO_SALIDA,
-          mfsBase.get(codigo)!,
-          y,
-        )),
-      ),
-    ),
-  );
-
-  const puntaje = Math.round(defuzzCentroid(universo, mfSalida) * 100) / 100;
-  return {
-    puntaje,
-    codigo: categoriaPorPuntaje(puntaje),
-    origen: "mamdani",
-    reglasActivas,
-  };
+  const grados = (condicion.antecedentes ?? [])
+    .map((hijo) => evaluarCondicion(hijo, caso))
+    .filter((g): g is number => g !== null);
+  if (grados.length === 0) return null;
+  return condicion.op === "or" ? Math.max(...grados) : Math.min(...grados);
 }
 
-function resultadoBase(caso: Caso): Pick<Resultado, "id_caso" | "tipo_caso"> {
-  return {
-    id_caso: caso.id_caso || "CASO-SIN-ID",
-    tipo_caso: caso.tipo_caso || "Ordinario",
-  };
+function clasificar(puntaje: number): Prioridad {
+  if (puntaje < 40) return "baja";
+  if (puntaje < 70) return "media";
+  return "alta";
 }
 
-/** Evalúa un caso y devuelve siempre un resultado (nunca lanza por entradas válidas). */
+function resumenReglas(reglas: ReglaActivada[]): string {
+  return reglas.length
+    ? reglas.map((r) => `${r.id}(${r.grado})→${r.consecuente}`).join(", ")
+    : "ninguna";
+}
+
+/** Cubre combinaciones donde no dispara ninguna regla difusa (evita salidas vacías). */
+function categoriaRespaldo(caso: Caso, campos: string[]): Prioridad {
+  const valores = campos.map((c) => valor(caso, c)).filter((v): v is number => v !== null);
+  if (valores.some((v) => v >= 6.5)) return "alta";
+  if (valores.some((v) => v >= 3)) return "media";
+  return "baja";
+}
+
 export function evaluarCaso(caso: Caso): Resultado {
-  const base = resultadoBase(caso);
+  const emergencia = emergenciaPorCodigo(caso.emergencia);
+  const campos = emergencia?.campos ?? [];
+  const datosEntrada = Object.fromEntries(
+    campos.map((campo) => [campo, valor(caso, campo)]),
+  );
+  const comun = {
+    emergencia: emergencia?.nombre ?? "",
+    datos_entrada: datosEntrada,
+    aviso: KNOWLEDGE.aviso_permanente,
+    reglas_activadas: [] as ReglaActivada[],
+    reglas_seguridad: [] as ReglaActivada[],
+  };
 
-  // 1. Alcance del sistema (se mantiene como primera comprobación).
+  // RF7: fuera de alcance.
   if (caso.fuera_de_alcance) {
     return {
-      ...base,
+      ...comun,
       estado: "FUERA_DE_ALCANCE",
-      categoria_salida: ETIQUETAS_CATEGORIA.derivacion,
-      codigo_categoria: "derivacion",
+      categoria_salida: KNOWLEDGE.etiquetas.derivacion,
+      codigo_salida: "derivacion" as CodigoSalida,
       puntaje_difuso: null,
-      orientacion: MENSAJES_ORIENTACION.derivacion,
+      orientacion: KNOWLEDGE.mensajes.derivacion,
+      justificacion: "El caso fue marcado fuera del alcance informativo del prototipo.",
+      trazabilidad: JSON.stringify({ RF7: "fuera_de_alcance=true", derivacion: true }),
+      origen: "derivacion",
+    };
+  }
+
+  // RF6: RS1-RS4 se evalúan antes que el puntaje y antes que la completitud.
+  const seguridad: ReglaActivada[] = [];
+  for (const regla of KNOWLEDGE.reglas_seguridad) {
+    if (!regla.condicion || regla.consecuente !== "alta") continue;
+    const grado = evaluarCondicion(regla.condicion, caso);
+    if (grado !== null && grado >= regla.umbral) {
+      seguridad.push({ id: regla.id, grado: redondear(grado), consecuente: regla.consecuente });
+    }
+  }
+  if (seguridad.length > 0) {
+    const primera = KNOWLEDGE.reglas_seguridad.find((r) => r.id === seguridad[0].id)!;
+    return {
+      ...comun,
+      estado: "REGLA_SEGURIDAD",
+      categoria_salida: KNOWLEDGE.etiquetas.seguridad,
+      codigo_salida: "alta",
+      puntaje_difuso: null,
+      orientacion: primera.orientacion,
       justificacion:
-        "El caso fue marcado fuera del alcance delimitado del sistema experto " +
-        "informativo para evitar recomendaciones improcedentes.",
-      trazabilidad: "Regla de alcance: fuera_de_alcance=True -> Sin inferencia difusa.",
-      origen: "alcance",
+        `Se activaron reglas de seguridad independientes del puntaje: ${resumenReglas(seguridad)}. ` +
+        `Prioridad alta asignada por el protocolo, sin depender de la inferencia difusa.`,
+      trazabilidad: JSON.stringify({
+        RF6: { reglas_seguridad: seguridad, prioridad: "alta" },
+        datos_entrada: datosEntrada,
+      }),
+      reglas_seguridad: seguridad,
+      origen: "seguridad",
     };
   }
 
-  // 2 y 3. Reglas de seguridad PRIMERO (corrección del orden original).
-  if (caso.senal_critica) {
-    const regla = REGLAS_SEGURIDAD[0];
-    return {
-      ...base,
-      estado: "REGLA_SEGURIDAD",
-      categoria_salida: regla.categoria_salida,
-      codigo_categoria: regla.codigo,
-      puntaje_difuso: null,
-      orientacion: regla.orientacion,
-      justificacion: regla.justificacion,
-      trazabilidad: `Activada ${regla.id} | Entradas: ${JSON.stringify(caso)}`,
-      origen: "regla_seguridad",
-    };
-  }
-
-  if (caso.exposicion_ambiente) {
-    const regla = REGLAS_SEGURIDAD[1];
-    return {
-      ...base,
-      estado: "REGLA_SEGURIDAD",
-      categoria_salida: regla.categoria_salida,
-      codigo_categoria: regla.codigo,
-      puntaje_difuso: null,
-      orientacion: regla.orientacion,
-      justificacion: regla.justificacion,
-      trazabilidad: `Activada ${regla.id} | Entradas: ${JSON.stringify(caso)}`,
-      origen: "regla_seguridad",
-    };
-  }
-
-  // 4. Completitud de datos (después de las reglas de seguridad).
-  const faltantes: string[] = [];
-  for (const campo of ["gravedad", "riesgo", "evolucion"] as const) {
-    if (caso[campo] === null || caso[campo] === undefined) faltantes.push(campo);
-  }
+  // RS5 / RF2: datos insuficientes → derivar y NUNCA prioridad baja.
+  const faltantes = emergencia
+    ? emergencia.requeridos.filter((campo) => valor(caso, campo) === null)
+    : ["emergencia"];
   if (faltantes.length > 0) {
     return {
-      ...base,
+      ...comun,
       estado: "DATOS_FALTANTES",
-      categoria_salida: ETIQUETAS_CATEGORIA.insuficiente,
-      codigo_categoria: "insuficiente",
+      categoria_salida: KNOWLEDGE.etiquetas.insuficiente,
+      codigo_salida: "insuficiente",
       puntaje_difuso: null,
-      orientacion:
-        `Información insuficiente para emitir una orientación completa. ` +
-        `Faltan completar los siguientes datos: ${faltantes.join(", ")}. ` +
-        `Complete los datos faltantes o aplique observación preventiva y aviso a la ` +
-        `brigada escolar si existe malestar.`,
+      orientacion: KNOWLEDGE.mensajes.insuficiente,
       justificacion:
-        `Se detectaron campos sin valor (${faltantes.join(", ")}). ` +
-        `El sistema detiene la inferencia difusa para no inferir sobre datos ausentes.`,
-      trazabilidad: `Validación de completitud -> Campos faltantes: ${JSON.stringify(faltantes)}.`,
+        `RS5: faltan los campos obligatorios ${faltantes.join(", ")}. ` +
+        `No se asigna prioridad baja; se deriva al responsable escolar.`,
+      trazabilidad: JSON.stringify({
+        RS5: { campos_faltantes: faltantes, nunca_prioridad_baja: true },
+        datos_entrada: datosEntrada,
+      }),
       origen: "validacion",
     };
   }
 
-  // 5. Inferencia difusa Mamdani.
-  const g = Number(caso.gravedad);
-  const r = Number(caso.riesgo);
-  const e = Number(caso.evolucion);
-  const inferencia = inferir(g, r, e);
-  const etiqueta = ETIQUETAS_CATEGORIA[inferencia.codigo as CodigoCategoria];
-  const notaCobertura =
-    inferencia.origen === "cobertura"
-      ? " Se aplicó la regla de cobertura porque ninguna regla difusa original se activó con estas entradas."
-      : "";
+  // RF3 + RF5: inferencia Mamdani con reglas y grados de activación.
+  const reglas: ReglaActivada[] = [];
+  for (const regla of KNOWLEDGE.reglas_difusas) {
+    const grado = evaluarCondicion(regla.condicion, caso);
+    if (grado !== null && grado > 0) {
+      reglas.push({ id: regla.id, grado: redondear(grado), consecuente: regla.consecuente });
+    }
+  }
 
+  let puntaje: number;
+  let origen: Resultado["origen"];
+  if (reglas.length === 0) {
+    const consecuente = categoriaRespaldo(caso, campos);
+    puntaje = redondear(defuzzCentroid(UNIVERSO_SALIDA, vectorSalida(consecuente)));
+    origen = "cobertura";
+  } else {
+    const cortes = new Map<string, number>();
+    for (const regla of reglas) {
+      cortes.set(regla.consecuente, Math.max(cortes.get(regla.consecuente) ?? 0, regla.grado));
+    }
+    const nuevosPuntos: number[] = [];
+    for (const [consecuente, corte] of cortes) {
+      nuevosPuntos.push(
+        ...cortesUniverso(UNIVERSO_SALIDA, vectorSalida(consecuente), corte),
+      );
+    }
+    const universo = Array.from(new Set([...UNIVERSO_SALIDA, ...nuevosPuntos])).sort((a, b) => a - b);
+    const interpoladas = new Map<string, number[]>();
+    for (const consecuente of cortes.keys()) {
+      interpoladas.set(consecuente, interpolarConjunto(consecuente, universo));
+    }
+    const mf = universo.map((_y, i) =>
+      Math.max(
+        ...Array.from(cortes, ([consecuente, corte]) =>
+          Math.min(corte, interpoladas.get(consecuente)![i]),
+        ),
+      ),
+    );
+    puntaje = redondear(defuzzCentroid(universo, mf));
+    origen = "mamdani";
+  }
+
+  const prioridad = clasificar(puntaje);
+  const etiqueta = KNOWLEDGE.etiquetas[prioridad];
   return {
-    ...base,
+    ...comun,
     estado: "INFERENCIA_DIFUSA",
     categoria_salida: etiqueta,
-    codigo_categoria: inferencia.codigo,
-    puntaje_difuso: inferencia.puntaje,
-    orientacion: MENSAJES_ORIENTACION[inferencia.codigo],
+    codigo_salida: prioridad,
+    puntaje_difuso: puntaje,
+    orientacion: KNOWLEDGE.mensajes[prioridad],
     justificacion:
-      `El motor difuso Mamdani evaluó gravedad=${g}, riesgo_entorno=${r} y ` +
-      `tiempo_evolucion=${e}, obteniendo un nivel de orientación de ` +
-      `${inferencia.puntaje}/100 (${etiqueta}).${notaCobertura}`,
-    trazabilidad:
-      `Mamdani TS -> gravedad=${g}, riesgo=${r}, evolucion=${e}, ` +
-      `reglas_activas=[${inferencia.reglasActivas.map((x) => x.id).join(", ")}] ` +
-      `=> salida=${inferencia.puntaje} (${etiqueta}); origen=${inferencia.origen}.`,
-    origen: inferencia.origen,
+      `Se evaluaron los datos ${JSON.stringify(datosEntrada)} y se activaron las reglas ` +
+      `${resumenReglas(reglas)}. El motor Mamdani obtuvo ${puntaje}/100 (${etiqueta}).`,
+    trazabilidad: JSON.stringify({
+      RF5: {
+        emergencia: emergencia?.codigo,
+        datos_entrada: datosEntrada,
+        reglas_activadas: reglas,
+        reglas_seguridad: seguridad,
+        puntaje_difuso: puntaje,
+        categoria: etiqueta,
+        origen,
+      },
+    }),
+    reglas_activadas: reglas,
+    reglas_seguridad: seguridad,
+    origen,
   };
 }

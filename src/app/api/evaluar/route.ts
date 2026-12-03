@@ -1,26 +1,37 @@
 import { NextResponse } from "next/server";
 import { guardarEvaluacion } from "@/adapters/supabase";
+import { KNOWLEDGE } from "@/core/conocimiento";
 import { evaluarCaso } from "@/core/motor";
 import type { Caso } from "@/core/tipos";
 
 export const runtime = "nodejs";
 
+/** RF2: campos obligatorios validados (rango de cada variable del informe). */
 function validar(caso: Caso): string | null {
-  for (const campo of ["gravedad", "riesgo", "evolucion"] as const) {
-    const valor = caso[campo];
-    if (valor !== null && (typeof valor !== "number" || !Number.isFinite(valor) || valor < 0 || valor > 10)) {
-      return `El campo ${campo} debe estar entre 0 y 10, o ser null.`;
-    }
+  if (!KNOWLEDGE.emergencias.some((e) => e.codigo === caso.emergencia)) {
+    return "Seleccione una emergencia válida.";
   }
-  for (const campo of ["senal_critica", "exposicion_ambiente", "fuera_de_alcance"] as const) {
-    if (typeof caso[campo] !== "boolean") return `El campo ${campo} debe ser booleano.`;
+  if (typeof caso.fuera_de_alcance !== "boolean") {
+    return "fuera_de_alcance debe ser booleano.";
+  }
+  for (const [variable, definicion] of Object.entries(KNOWLEDGE.variables)) {
+    const valor = (caso as unknown as Record<string, unknown>)[variable];
+    if (valor === null || valor === undefined) continue;
+    if (
+      typeof valor !== "number" ||
+      !Number.isFinite(valor) ||
+      valor < definicion.rango[0] ||
+      valor > definicion.rango[1]
+    ) {
+      return `El campo ${variable} debe estar entre ${definicion.rango[0]} y ${definicion.rango[1]}, o ser null.`;
+    }
   }
   return null;
 }
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { caso?: Caso; observador?: string };
+    const body = (await request.json()) as { caso?: Caso };
     if (!body.caso || typeof body.caso !== "object") {
       return NextResponse.json({ error: "Se requiere el objeto caso." }, { status: 400 });
     }
@@ -29,13 +40,8 @@ export async function POST(request: Request) {
     const invalido = validar(caso);
     if (invalido) return NextResponse.json({ error: invalido }, { status: 400 });
 
-    const observador =
-      typeof body.observador === "string" && body.observador.trim()
-        ? body.observador.trim().slice(0, 120)
-        : "ANON";
-
     const resultado = evaluarCaso(caso);
-    const guardado = await guardarEvaluacion(resultado, caso, observador);
+    const guardado = await guardarEvaluacion(resultado);
     return NextResponse.json({ resultado, guardado });
   } catch (error) {
     return NextResponse.json(

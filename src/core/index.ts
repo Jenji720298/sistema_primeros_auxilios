@@ -1,17 +1,19 @@
-export { evaluarCaso } from "./motor";
+export { evaluarCaso, evaluarCondicion } from "./motor";
 export { CASOS_EJEMPLO } from "./casosEjemplo";
 export {
-  REGLAS_DIFUSAS,
-  REGLAS_SEGURIDAD,
-  UNIVERSO_ENTRADA,
+  KNOWLEDGE,
   UNIVERSO_SALIDA,
+  emergenciaPorCodigo,
+  funcionPertenencia,
 } from "./conocimiento";
 export type {
   Caso,
-  CodigoCategoria,
+  CodigoEmergencia,
+  CodigoSalida,
+  Condicion,
   Estado,
-  Origen,
+  Prioridad,
   RegistroHistorial,
+  ReglaActivada,
   Resultado,
-  TipoCaso,
 } from "./tipos";

@@ -1,151 +1,94 @@
 /**
- * Base de conocimiento: universos, funciones de pertenencia, reglas difusas Mamdani,
- * reglas de seguridad y textos de orientación.
- * Es la contraparte de knowledge.py del proyecto original.
+ * Base de conocimiento cargada desde base_conocimiento.json (archivo separado y
+ * editable, RNF6). El motor no contiene reglas ni funciones de pertenencia.
  */
-import { defuzzCentroid, trapmf, trimf } from "./difuso";
-import type { CodigoCategoria } from "./tipos";
+import base from "./base_conocimiento.json";
+import { interpMembership, trapmf, trimf } from "./difuso";
+import type { Condicion } from "./tipos";
 
-export const UNIVERSO_ENTRADA: number[] = Array.from(
-  { length: 21 },
-  (_, i) => i * 0.5,
-);
-export const UNIVERSO_SALIDA: number[] = Array.from(
-  { length: 101 },
-  (_, i) => i,
-);
+export type TipoFuncion = "trimf" | "trapmf";
 
-type FuncionPertenencia = (x: number) => number;
-type Terminos = Record<string, FuncionPertenencia>;
-
-export const TERMINOS: Record<string, Terminos> = {
-  gravedad_sintoma: {
-    baja: (x) => trapmf(x, [0, 0, 2.5, 4.5]),
-    media: (x) => trimf(x, [3.0, 5.5, 8.0]),
-    alta: (x) => trapmf(x, [6.5, 8.0, 10, 10]),
-  },
-  riesgo_entorno: {
-    bajo: (x) => trapmf(x, [0, 0, 2.5, 4.5]),
-    medio: (x) => trimf(x, [3.0, 5.5, 8.0]),
-    alto: (x) => trapmf(x, [6.5, 8.0, 10, 10]),
-  },
-  tiempo_evolucion: {
-    gradual: (x) => trapmf(x, [0, 0, 3.0, 5.0]),
-    reciente: (x) => trimf(x, [3.5, 6.0, 8.5]),
-    subita: (x) => trapmf(x, [7.0, 8.5, 10, 10]),
-  },
-  nivel_orientacion: {
-    basica: (x) => trapmf(x, [0, 0, 25, 45]),
-    intermedia: (x) => trimf(x, [30, 55, 75]),
-    prioritaria: (x) => trapmf(x, [65, 80, 100, 100]),
-  },
-};
-
-export interface Antecedente {
-  variable: "gravedad_sintoma" | "riesgo_entorno" | "tiempo_evolucion";
-  termino: string;
+export interface DefinicionConjunto {
+  tipo: TipoFuncion;
+  params: number[];
 }
 
-export interface ReglaDifusa {
-  id: string;
-  antecedentes: Antecedente[];
-  consecuente: "basica" | "intermedia" | "prioritaria";
+export interface DefinicionVariable {
+  rango: [number, number];
+  conjuntos: Record<string, DefinicionConjunto>;
 }
 
-/** Las 10 reglas originales, en el mismo orden que knowledge.py. */
-export const REGLAS_DIFUSAS: ReglaDifusa[] = [
-  { id: "R01", antecedentes: [{ variable: "gravedad_sintoma", termino: "baja" }, { variable: "riesgo_entorno", termino: "bajo" }], consecuente: "basica" },
-  { id: "R02", antecedentes: [{ variable: "gravedad_sintoma", termino: "baja" }, { variable: "riesgo_entorno", termino: "medio" }, { variable: "tiempo_evolucion", termino: "gradual" }], consecuente: "basica" },
-  { id: "R03", antecedentes: [{ variable: "gravedad_sintoma", termino: "media" }, { variable: "riesgo_entorno", termino: "bajo" }, { variable: "tiempo_evolucion", termino: "gradual" }], consecuente: "intermedia" },
-  { id: "R04", antecedentes: [{ variable: "gravedad_sintoma", termino: "media" }, { variable: "riesgo_entorno", termino: "medio" }], consecuente: "intermedia" },
-  { id: "R05", antecedentes: [{ variable: "gravedad_sintoma", termino: "baja" }, { variable: "riesgo_entorno", termino: "alto" }, { variable: "tiempo_evolucion", termino: "subita" }], consecuente: "intermedia" },
-  { id: "R06", antecedentes: [{ variable: "gravedad_sintoma", termino: "media" }, { variable: "riesgo_entorno", termino: "alto" }], consecuente: "prioritaria" },
-  { id: "R07", antecedentes: [{ variable: "gravedad_sintoma", termino: "alta" }, { variable: "riesgo_entorno", termino: "medio" }], consecuente: "prioritaria" },
-  { id: "R08", antecedentes: [{ variable: "gravedad_sintoma", termino: "alta" }, { variable: "riesgo_entorno", termino: "alto" }], consecuente: "prioritaria" },
-  { id: "R09", antecedentes: [{ variable: "gravedad_sintoma", termino: "alta" }, { variable: "tiempo_evolucion", termino: "subita" }], consecuente: "prioritaria" },
-  { id: "R10", antecedentes: [{ variable: "riesgo_entorno", termino: "alto" }, { variable: "tiempo_evolucion", termino: "subita" }, { variable: "gravedad_sintoma", termino: "media" }], consecuente: "prioritaria" },
-];
+export interface DefinicionEmergencia {
+  codigo: string;
+  nombre: string;
+  campos: string[];
+  requeridos: string[];
+}
 
-export interface ReglaSeguridad {
+export interface ReglaSeguridadDef {
   id: string;
-  condicion: string;
-  alerta: string;
-  categoria_salida: string;
-  codigo: CodigoCategoria;
+  descripcion: string;
+  condicion?: Condicion;
+  consecuente: string;
+  umbral: number;
   orientacion: string;
-  justificacion: string;
 }
 
-export const REGLAS_SEGURIDAD: ReglaSeguridad[] = [
-  {
-    id: "SEG-01",
-    condicion: "dificultad_respiratoria_o_desmayo",
-    alerta: "ALERTA PRIORITARIA DE SEGURIDAD",
-    categoria_salida: "Prioritaria (Seguridad)",
-    codigo: "seguridad",
-    orientacion:
-      "Activar de inmediato el protocolo institucional de emergencia escolar y " +
-      "solicitar apoyo médico/servicio de salud. Mantener al estudiante acompañado, " +
-      "sin aglomeraciones, y no administrar medicamentos ni alimentos por vía oral. " +
-      "(Orientación informativa; no reemplaza atención médica).",
-    justificacion:
-      "Se activó la regla de seguridad SEG-01 por señal crítica reportada " +
-      "(dificultad respiratoria, pérdida de conciencia/desmayo o sangrado abundante).",
-  },
-  {
-    id: "SEG-02",
-    condicion: "posible_intoxicacion_o_aire_contaminado",
-    alerta: "ALERTA PRIORITARIA POR EXPOSICIÓN / AMBIENTE",
-    categoria_salida: "Prioritaria (Ambiente/Seguridad)",
-    codigo: "seguridad_ambiente",
-    orientacion:
-      "Retirar de inmediato a los estudiantes del área o aula potencialmente " +
-      "contaminada, buscar ventilación segura al aire libre, notificar a la dirección/brigada " +
-      "y coordinar evaluación sanitaria sin demora. " +
-      "(Orientación informativa; no constituye diagnóstico médico).",
-    justificacion:
-      "Se activó la regla de seguridad SEG-02 por reporte de exposición a sustancias, " +
-      "humos/fumigación o malestar múltiple en un espacio cerrado.",
-  },
-];
+export interface BaseConocimiento {
+  version: string;
+  fuente: string;
+  nota: string;
+  salida: { nombre: string; rango: [number, number]; conjuntos: Record<string, DefinicionConjunto> };
+  etiquetas: Record<string, string>;
+  emergencias: DefinicionEmergencia[];
+  variables: Record<string, DefinicionVariable>;
+  reglas_difusas: { id: string; condicion: Condicion; consecuente: string }[];
+  reglas_seguridad: ReglaSeguridadDef[];
+  mensajes: Record<string, string>;
+  aviso_permanente: string;
+}
 
-export const MENSAJES_ORIENTACION: Record<string, string> = {
-  basica:
-    "Orientación inicial de baja prioridad: mantener calma, ubicar al estudiante en un " +
-    "lugar seguro y ventilado, aplicar medidas básicas de primeros auxilios escolares " +
-    "según protocolo institucional y registrar el evento para seguimiento.",
-  intermedia:
-    "Orientación de atención reforzada: suspender actividad física, vigilar evolución de " +
-    "síntomas de forma continua, notificar a la brigada/responsable escolar y contactar " +
-    "a la familia o al establecimiento de salud cercano si los síntomas persisten o aumentan.",
-  prioritaria:
-    "Orientación prioritaria: tratar el caso como de alta prioridad dentro del protocolo " +
-    "escolar, activar aviso inmediato a los responsables/brigada y coordinar atención " +
-    "médica especializada a la brevedad.",
-  derivacion:
-    "Este escenario se encuentra fuera del alcance informativo del prototipo " +
-    "(por ejemplo, solicitud de diagnóstico médico definitivo, receta/medicación " +
-    "o maniobra clínica especializada). Consulte directamente con personal de salud " +
-    "o protocolos oficiales.",
-  insuficiente:
-    "Información insuficiente para emitir una orientación completa. Complete los datos " +
-    "faltantes o aplique observación preventiva y aviso a la brigada escolar si existe malestar.",
-};
+export const KNOWLEDGE = base as unknown as BaseConocimiento;
 
-export const ETIQUETAS_CATEGORIA: Record<CodigoCategoria, string> = {
-  basica: "Básica",
-  intermedia: "Intermedia",
-  prioritaria: "Prioritaria",
-  derivacion: "Derivación / Fuera de alcance",
-  insuficiente: "Información insuficiente",
-  seguridad: "Prioritaria (Seguridad)",
-  seguridad_ambiente: "Prioritaria (Ambiente/Seguridad)",
-};
+/** Universo de la variable de salida (0..100, paso 1). */
+export const UNIVERSO_SALIDA: number[] = Array.from(
+  { length: KNOWLEDGE.salida.rango[1] - KNOWLEDGE.salida.rango[0] + 1 },
+  (_, i) => KNOWLEDGE.salida.rango[0] + i,
+);
 
-/** Centro de gravedad de un consecuente puro; usado por la regla de cobertura. */
-export function centroideCategoria(
-  codigo: "basica" | "intermedia" | "prioritaria",
-): number {
-  const mf = UNIVERSO_SALIDA.map((y) => TERMINOS.nivel_orientacion[codigo](y));
-  return defuzzCentroid(UNIVERSO_SALIDA, mf);
+export function funcionPertenencia(variable: string, termino: string, x: number): number {
+  const def = KNOWLEDGE.variables[variable]?.conjuntos[termino];
+  if (!def) return 0;
+  return def.tipo === "trapmf"
+    ? trapmf(x, def.params as [number, number, number, number])
+    : trimf(x, def.params as [number, number, number]);
+}
+
+export function vectorPertenencia(variable: string, termino: string): number[] {
+  const rango = KNOWLEDGE.variables[variable]?.rango ?? [0, 10];
+  const paso = (rango[1] - rango[0]) / 20;
+  return Array.from({ length: 21 }, (_, i) =>
+    funcionPertenencia(variable, termino, rango[0] + i * paso),
+  );
+}
+
+export function vectorSalida(consecuente: string): number[] {
+  return UNIVERSO_SALIDA.map((y) => {
+    const def = KNOWLEDGE.salida.conjuntos[consecuente];
+    return def.tipo === "trapmf"
+      ? trapmf(y, def.params as [number, number, number, number])
+      : trimf(y, def.params as [number, number, number]);
+  });
+}
+
+export function interpolarConjunto(
+  consecuente: string,
+  universo: number[],
+): number[] {
+  const baseMf = vectorSalida(consecuente);
+  return universo.map((y) => interpMembership(UNIVERSO_SALIDA, baseMf, y));
+}
+
+export function emergenciaPorCodigo(codigo: string): DefinicionEmergencia | undefined {
+  return KNOWLEDGE.emergencias.find((e) => e.codigo === codigo);
 }

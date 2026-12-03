@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "fuente": "Informe de Sistemas Inteligentes, Tablas 2 y 3; recomendaciones de la sección VI",
+  "nota": "Archivo separado y editable: cambiar reglas o conjuntos aquí no requiere tocar el motor.",
+  "salida": {
+    "nombre": "prioridad_atencion",
+    "rango": [0, 100],
+    "conjuntos": {
+      "baja": { "tipo": "trapmf", "params": [0, 0, 25, 45] },
+      "media": { "tipo": "trimf", "params": [30, 55, 75] },
+      "alta": { "tipo": "trapmf", "params": [65, 80, 100, 100] }
+    }
+  },
+  "etiquetas": {
+    "baja": "Baja",
+    "media": "Media",
+    "alta": "Alta",
+    "derivacion": "Derivación / Fuera de alcance",
+    "insuficiente": "Información insuficiente",
+    "seguridad": "Alta (Regla de seguridad)"
+  },
+  "emergencias": [
+    {
+      "codigo": "caida",
+      "nombre": "Caída o golpe con posible fractura o esguince",
+      "campos": ["dolor", "deformidad_hinchazon", "movimiento"],
+      "requeridos": ["dolor", "deformidad_hinchazon", "movimiento"]
+    },
+    {
+      "codigo": "herida",
+      "nombre": "Herida o corte con sangrado",
+      "campos": ["sangrado", "profundidad", "sangrado_tras_presionar"],
+      "requeridos": ["sangrado", "profundidad", "sangrado_tras_presionar"]
+    },
+    {
+      "codigo": "golpe_cabeza",
+      "nombre": "Golpe en la cabeza",
+      "campos": ["conciencia_golpe", "vomitos", "dolor_cabeza"],
+      "requeridos": ["conciencia_golpe", "vomitos", "dolor_cabeza"]
+    },
+    {
+      "codigo": "intoxicacion",
+      "nombre": "Intoxicación",
+      "campos": ["sintomas_respiratorios", "conciencia_intoxicacion", "personas_afectadas"],
+      "requeridos": ["sintomas_respiratorios", "conciencia_intoxicacion", "personas_afectadas"]
+    }
+  ],
+  "variables": {
+    "dolor": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "leve": { "tipo": "trapmf", "params": [0, 0, 2, 3.5] },
+        "moderado": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "intenso": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "deformidad_hinchazon": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "ninguna": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "moderada": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "marcada": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "movimiento": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "nula": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "limitada": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "normal": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "sangrado": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "escaso": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "moderado": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "abundante": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "profundidad": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "superficial": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "media": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "profunda": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "sangrado_tras_presionar": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "no": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "parcial": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "si": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "conciencia_golpe": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "alerta": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "somnoliento": { "tipo": "trapmf", "params": [2.5, 4, 6.5, 8] },
+        "inconsciente": { "tipo": "trapmf", "params": [6.5, 8, 10, 10] }
+      }
+    },
+    "vomitos": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "ninguno": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "pocos": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "repetidos": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "dolor_cabeza": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "leve": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "moderado": { "tipo": "trimf", "params": [2.5, 5, 7.5] },
+        "intenso": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "sintomas_respiratorios": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "ninguno": { "tipo": "trapmf", "params": [0, 0, 2, 3.5] },
+        "leves": { "tipo": "trapmf", "params": [0.5, 1.5, 5.5, 7] },
+        "graves": { "tipo": "trapmf", "params": [6, 8, 10, 10] }
+      }
+    },
+    "conciencia_intoxicacion": {
+      "rango": [0, 10],
+      "conjuntos": {
+        "alerta": { "tipo": "trapmf", "params": [0, 0, 2.5, 4.5] },
+        "somnoliento": { "tipo": "trapmf", "params": [2.5, 4, 6.5, 8] },
+        "inconsciente": { "tipo": "trapmf", "params": [6.5, 8, 10, 10] }
+      }
+    },
+    "personas_afectadas": {
+      "rango": [0, 30],
+      "conjuntos": {
+        "pocas": { "tipo": "trapmf", "params": [0, 0, 7, 13] },
+        "varias": { "tipo": "trimf", "params": [10, 15, 22] },
+        "muchas": { "tipo": "trapmf", "params": [18, 23, 30, 30] }
+      }
+    }
+  },
+  "reglas_difusas": [
+    { "id": "R1", "condicion": { "op": "and", "antecedentes": [{ "variable": "dolor", "termino": "leve" }, { "variable": "deformidad_hinchazon", "termino": "ninguna" }] }, "consecuente": "baja" },
+    { "id": "R2", "condicion": { "op": "or", "antecedentes": [{ "variable": "dolor", "termino": "moderado" }, { "variable": "deformidad_hinchazon", "termino": "moderada" }] }, "consecuente": "media" },
+    { "id": "R3", "condicion": { "op": "and", "antecedentes": [{ "variable": "dolor", "termino": "intenso" }, { "op": "or", "antecedentes": [{ "variable": "deformidad_hinchazon", "termino": "marcada" }, { "variable": "movimiento", "termino": "nula" }] }] }, "consecuente": "alta" },
+    { "id": "R4", "condicion": { "op": "and", "antecedentes": [{ "variable": "sangrado", "termino": "escaso" }, { "variable": "profundidad", "termino": "superficial" }] }, "consecuente": "baja" },
+    { "id": "R5", "condicion": { "variable": "sangrado", "termino": "moderado" }, "consecuente": "media" },
+    { "id": "R6", "condicion": { "op": "or", "antecedentes": [{ "variable": "sangrado", "termino": "abundante" }, { "variable": "sangrado_tras_presionar", "termino": "si" }] }, "consecuente": "alta" },
+    { "id": "R7", "condicion": { "op": "and", "antecedentes": [{ "variable": "conciencia_golpe", "termino": "alerta" }, { "variable": "vomitos", "termino": "ninguno" }, { "variable": "dolor_cabeza", "termino": "leve" }] }, "consecuente": "media" },
+    { "id": "R8", "condicion": { "op": "or", "antecedentes": [{ "variable": "conciencia_golpe", "termino": "somnoliento" }, { "variable": "dolor_cabeza", "termino": "intenso" }] }, "consecuente": "alta" },
+    { "id": "R9", "condicion": { "op": "and", "antecedentes": [{ "variable": "personas_afectadas", "termino": "pocas" }, { "variable": "sintomas_respiratorios", "termino": "ninguno" }] }, "consecuente": "media" },
+    { "id": "R10", "condicion": { "variable": "sintomas_respiratorios", "termino": "leves" }, "consecuente": "alta" },
+    { "id": "R11", "condicion": { "variable": "personas_afectadas", "termino": "muchas" }, "consecuente": "alta" }
+  ],
+  "reglas_seguridad": [
+    { "id": "RS1", "descripcion": "Inconsciencia en cualquier emergencia, prioridad alta", "condicion": { "op": "or", "antecedentes": [{ "variable": "conciencia_golpe", "termino": "inconsciente" }, { "variable": "conciencia_intoxicacion", "termino": "inconsciente" }] }, "consecuente": "alta", "umbral": 0.5,
+      "orientacion": "Prioridad alta: inconsciencia reportada. Activar de inmediato el protocolo institucional de emergencia y solicitar apoyo médico; no administrar alimentos ni medicamentos por vía oral. Orientación informativa, no diagnóstico." },
+    { "id": "RS2", "descripcion": "Vómitos repetidos tras un golpe en la cabeza, prioridad alta", "condicion": { "variable": "vomitos", "termino": "repetidos" }, "consecuente": "alta", "umbral": 0.5,
+      "orientacion": "Prioridad alta: vómitos repetidos tras un golpe en la cabeza. Activar aviso inmediato a la brigada y coordinar evaluación médica; mantener al estudiante acompañado y en observación. Orientación informativa, no diagnóstico." },
+    { "id": "RS3", "descripcion": "Síntomas respiratorios graves, prioridad alta", "condicion": { "variable": "sintomas_respiratorios", "termino": "graves" }, "consecuente": "alta", "umbral": 0.5,
+      "orientacion": "Prioridad alta: dificultad respiratoria. Activar el protocolo de emergencia, buscar ventilación segura y solicitar atención médica urgente. Orientación informativa, no diagnóstico." },
+    { "id": "RS4", "descripcion": "Sangrado abundante que continúa, prioridad alta", "condicion": { "op": "and", "antecedentes": [{ "variable": "sangrado", "termino": "abundante" }, { "variable": "sangrado_tras_presionar", "termino": "si" }] }, "consecuente": "alta", "umbral": 0.5,
+      "orientacion": "Prioridad alta: sangrado abundante que no cede con presión. Mantener presión continua con material limpio, activar aviso médico y no retirar la gasa. Orientación informativa, no diagnóstico." },
+    { "id": "RS5", "descripcion": "Datos insuficientes: aviso de derivación y nunca prioridad baja", "consecuente": "derivacion", "umbral": 0,
+      "orientacion": "Información insuficiente: no se emite una prioridad baja. Derive al responsable o brigada escolar, complete los datos y mantenga observación preventiva. Orientación informativa, no diagnóstico." }
+  ],
+  "mensajes": {
+    "baja": "Orientación inicial de prioridad baja: mantener calma, ubicar al estudiante en un lugar seguro y ventilado, aplicar medidas básicas según el protocolo institucional y registrar el evento para seguimiento.",
+    "media": "Orientación de prioridad media: suspender la actividad física, vigilar la evolución de los síntomas, notificar a la brigada o responsable escolar y contactar a la familia o al establecimiento de salud si los síntomas persisten o aumentan.",
+    "alta": "Orientación de prioridad alta: tratar el caso como urgente dentro del protocolo escolar, activar aviso inmediato a los responsables y coordinar atención médica especializada a la brevedad.",
+    "derivacion": "El caso se encuentra fuera del alcance informativo del prototipo. Consulte directamente con personal de salud o con los protocolos oficiales.",
+    "insuficiente": "No es posible emitir una orientación completa con los datos disponibles. No se asigna prioridad baja: derive al responsable escolar."
+  },
+  "aviso_permanente": "Apoyo informativo en escenarios simulados. No emite diagnósticos médicos ni sustituye la atención de salud."
+}

@@ -1,22 +1,8 @@
-/** Contratos compartidos del dominio. Sin dependencias de frameworks. */
+/** Contratos del dominio, alineados con el informe (Tablas 1, 2 y 3). */
 
-export type TipoCaso =
-  | "Ordinario"
-  | "Limite"
-  | "Dato faltante"
-  | "Fuera de alcance";
-
-export interface Caso {
-  id_caso: string;
-  tipo_caso: TipoCaso;
-  escenario: string;
-  gravedad: number | null;
-  riesgo: number | null;
-  evolucion: number | null;
-  senal_critica: boolean;
-  exposicion_ambiente: boolean;
-  fuera_de_alcance: boolean;
-}
+export type CodigoEmergencia = "caida" | "herida" | "golpe_cabeza" | "intoxicacion";
+export type Prioridad = "baja" | "media" | "alta";
+export type CodigoSalida = Prioridad | "derivacion" | "insuficiente";
 
 export type Estado =
   | "FUERA_DE_ALCANCE"
@@ -24,51 +10,62 @@ export type Estado =
   | "DATOS_FALTANTES"
   | "INFERENCIA_DIFUSA";
 
-export type CodigoCategoria =
-  | "basica"
-  | "intermedia"
-  | "prioritaria"
-  | "derivacion"
-  | "insuficiente"
-  | "seguridad"
-  | "seguridad_ambiente";
+export interface Caso {
+  emergencia: CodigoEmergencia | "";
+  fuera_de_alcance: boolean;
+  dolor: number | null;
+  deformidad_hinchazon: number | null;
+  movimiento: number | null;
+  sangrado: number | null;
+  profundidad: number | null;
+  sangrado_tras_presionar: number | null;
+  conciencia_golpe: number | null;
+  vomitos: number | null;
+  dolor_cabeza: number | null;
+  sintomas_respiratorios: number | null;
+  conciencia_intoxicacion: number | null;
+  personas_afectadas: number | null;
+}
 
-export type Origen =
-  | "mamdani"
-  | "cobertura"
-  | "regla_seguridad"
-  | "alcance"
-  | "validacion";
+export interface ReglaActivada {
+  id: string;
+  grado: number;
+  consecuente: string;
+}
 
 export interface Resultado {
-  id_caso: string;
-  tipo_caso: TipoCaso;
+  emergencia: string;
   estado: Estado;
   categoria_salida: string;
-  codigo_categoria: CodigoCategoria;
+  codigo_salida: CodigoSalida;
   puntaje_difuso: number | null;
   orientacion: string;
   justificacion: string;
   trazabilidad: string;
-  origen: Origen;
+  datos_entrada: Record<string, number | null>;
+  reglas_activadas: ReglaActivada[];
+  reglas_seguridad: ReglaActivada[];
+  origen: "mamdani" | "cobertura" | "seguridad" | "derivacion" | "validacion";
+  aviso: string;
 }
 
 export interface RegistroHistorial {
   id: number;
   fecha_hora: string;
-  observador: string;
-  id_caso: string;
-  tipo_caso: string;
+  emergencia: string;
   estado: string;
   categoria_salida: string;
   puntaje_difuso: number | null;
-  gravedad: number | null;
-  riesgo: number | null;
-  evolucion: number | null;
-  senal_critica: boolean;
-  exposicion_ambiente: boolean;
-  fuera_de_alcance: boolean;
+  datos_caso: Record<string, number | null>;
+  reglas_activadas: ReglaActivada[];
   orientacion: string;
   justificacion: string;
   trazabilidad: string;
 }
+
+export type Condicion = {
+  variable?: string;
+  termino?: string;
+  op?: "and" | "or";
+  antecedentes?: Condicion[];
+};

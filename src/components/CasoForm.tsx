@@ -2,44 +2,73 @@
 
 import { useState } from "react";
 import { CASOS_EJEMPLO } from "@/core/casosEjemplo";
-import type { Caso, Resultado, TipoCaso } from "@/core/tipos";
+import { KNOWLEDGE } from "@/core/conocimiento";
+import type { Caso, CodigoEmergencia, Resultado } from "@/core/tipos";
 import { Resultado as VistaResultado, type EstadoGuardado } from "./Resultado";
 
-const TIPOS: TipoCaso[] = ["Ordinario", "Limite", "Dato faltante", "Fuera de alcance"];
+const ETIQUETAS: Record<string, string> = {
+  dolor: "Dolor",
+  deformidad_hinchazon: "Deformidad o hinchazón",
+  movimiento: "Capacidad de movimiento",
+  sangrado: "Cantidad de sangrado",
+  profundidad: "Profundidad de la herida",
+  sangrado_tras_presionar: "Sangrado tras presionar",
+  conciencia_golpe: "Nivel de conciencia",
+  vomitos: "Vómitos",
+  dolor_cabeza: "Dolor de cabeza",
+  sintomas_respiratorios: "Síntomas respiratorios",
+  conciencia_intoxicacion: "Nivel de conciencia",
+  personas_afectadas: "Personas afectadas",
+};
+
+function casoVacio(emergencia: CodigoEmergencia): Caso {
+  const base: Record<string, unknown> = { emergencia, fuera_de_alcance: false };
+  for (const variable of Object.keys(KNOWLEDGE.variables)) base[variable] = null;
+  return base as unknown as Caso;
+}
 
 export function CasoForm() {
   const [nombreCaso, setNombreCaso] = useState(CASOS_EJEMPLO[0].nombre);
   const [caso, setCaso] = useState<Caso>({ ...CASOS_EJEMPLO[0].caso });
-  const [observador, setObservador] = useState("EVAL-01");
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [guardado, setGuardado] = useState<EstadoGuardado | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
 
+  const emergencia = KNOWLEDGE.emergencias.find((e) => e.codigo === caso.emergencia);
+
+  function cambiarEmergencia(codigo: CodigoEmergencia) {
+    setCaso(casoVacio(codigo));
+    setNombreCaso("Personalizado");
+    limpiar();
+  }
+
   function cambiarCaso(nombre: string) {
     setNombreCaso(nombre);
     const encontrado = CASOS_EJEMPLO.find((x) => x.nombre === nombre);
     if (encontrado) setCaso({ ...encontrado.caso });
+    limpiar();
+  }
+
+  function limpiar() {
     setResultado(null);
     setGuardado(null);
     setError(null);
   }
 
-  function actualizar<K extends keyof Caso>(clave: K, valor: Caso[K]) {
+  function actualizar(clave: keyof Caso, valor: number | null | boolean) {
     setCaso((anterior) => ({ ...anterior, [clave]: valor }));
   }
 
   async function enviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     setCargando(true);
-    setError(null);
-    setResultado(null);
-    setGuardado(null);
+    limpiar();
     try {
       const respuesta = await fetch("/api/evaluar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ caso, observador }),
+        body: JSON.stringify({ caso }),
       });
       const datos = (await respuesta.json()) as {
         resultado?: Resultado;
@@ -59,120 +88,58 @@ export function CasoForm() {
     }
   }
 
-  const sinGravedad = caso.gravedad === null;
-
   return (
     <>
       <form className="formulario" onSubmit={enviar}>
         <div className="grupo ancho">
           <label htmlFor="caso">Caso simulado</label>
-          <select
-            id="caso"
-            value={nombreCaso}
-            onChange={(e) => cambiarCaso(e.target.value)}
-          >
+          <select id="caso" value={nombreCaso} onChange={(e) => cambiarCaso(e.target.value)}>
             {CASOS_EJEMPLO.map(({ nombre }) => (
-              <option key={nombre} value={nombre}>
-                {nombre}
-              </option>
+              <option key={nombre} value={nombre}>{nombre}</option>
+            ))}
+            <option value="Personalizado">Personalizado</option>
+          </select>
+        </div>
+        <div className="grupo ancho">
+          <label htmlFor="emergencia">Tipo de emergencia (RF1)</label>
+          <select
+            id="emergencia"
+            value={caso.emergencia}
+            onChange={(e) => cambiarEmergencia(e.target.value as CodigoEmergencia)}
+          >
+            {KNOWLEDGE.emergencias.map((e) => (
+              <option key={e.codigo} value={e.codigo}>{e.nombre}</option>
             ))}
           </select>
         </div>
 
         <div className="columnas">
           <div className="columna">
-            <div className="grupo">
-              <label htmlFor="id_caso">ID del caso</label>
-              <input
-                id="id_caso"
-                value={caso.id_caso}
-                onChange={(e) => actualizar("id_caso", e.target.value)}
-              />
-            </div>
-            <div className="grupo">
-              <label htmlFor="tipo_caso">Tipo de caso</label>
-              <select
-                id="tipo_caso"
-                value={caso.tipo_caso}
-                onChange={(e) => actualizar("tipo_caso", e.target.value as TipoCaso)}
-              >
-                {TIPOS.map((tipo) => (
-                  <option key={tipo} value={tipo}>
-                    {tipo}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="grupo">
-              <label htmlFor="escenario">Descripción del escenario</label>
-              <textarea
-                id="escenario"
-                rows={3}
-                value={caso.escenario}
-                onChange={(e) => actualizar("escenario", e.target.value)}
-              />
-            </div>
-            <div className="grupo">
-              <label htmlFor="observador">Identificador de sesión / evaluador</label>
-              <input
-                id="observador"
-                value={observador}
-                onChange={(e) => setObservador(e.target.value)}
-              />
-            </div>
+            {emergencia?.campos.map((campo) => {
+              const def = KNOWLEDGE.variables[campo];
+              return (
+                <Campo
+                  key={campo}
+                  variable={campo}
+                  etiqueta={ETIQUETAS[campo] ?? campo}
+                  min={def.rango[0]}
+                  max={def.rango[1]}
+                  valor={(caso as unknown as Record<string, number | null>)[campo]}
+                  onChange={(v) => actualizar(campo as keyof Caso, v)}
+                />
+              );
+            })}
           </div>
-
           <div className="columna">
-            <label className="casilla">
-              <input
-                type="checkbox"
-                checked={sinGravedad}
-                onChange={(e) =>
-                  actualizar("gravedad", e.target.checked ? null : 5)
-                }
-              />
-              Simular dato faltante en gravedad
-            </label>
-            <Slider
-              etiqueta="Gravedad percibida del síntoma"
-              valor={caso.gravedad ?? 5}
-              deshabilitado={sinGravedad}
-              onChange={(v) => actualizar("gravedad", v)}
-            />
-            <Slider
-              etiqueta="Riesgo del entorno escolar"
-              valor={caso.riesgo ?? 5}
-              onChange={(v) => actualizar("riesgo", v)}
-            />
-            <Slider
-              etiqueta="Rapidez / evolución del evento"
-              valor={caso.evolucion ?? 5}
-              onChange={(v) => actualizar("evolucion", v)}
-            />
-            <label className="casilla">
-              <input
-                type="checkbox"
-                checked={caso.senal_critica}
-                onChange={(e) => actualizar("senal_critica", e.target.checked)}
-              />
-              Señal crítica (dificultad respiratoria, desmayo o sangrado abundante)
-            </label>
-            <label className="casilla">
-              <input
-                type="checkbox"
-                checked={caso.exposicion_ambiente}
-                onChange={(e) => actualizar("exposicion_ambiente", e.target.checked)}
-              />
-              Posible intoxicación / aire contaminado / aula sin ventilar
-            </label>
             <label className="casilla">
               <input
                 type="checkbox"
                 checked={caso.fuera_de_alcance}
                 onChange={(e) => actualizar("fuera_de_alcance", e.target.checked)}
               />
-              Fuera del alcance (diagnóstico médico / prescripción)
+              Caso fuera del alcance informativo (RF7)
             </label>
+            <p className="advertencia">{KNOWLEDGE.aviso_permanente}</p>
           </div>
         </div>
 
@@ -187,30 +154,43 @@ export function CasoForm() {
   );
 }
 
-function Slider({
+function Campo({
+  variable,
   etiqueta,
+  min,
+  max,
   valor,
-  deshabilitado = false,
   onChange,
 }: {
+  variable: string;
   etiqueta: string;
-  valor: number;
-  deshabilitado?: boolean;
-  onChange: (valor: number) => void;
+  min: number;
+  max: number;
+  valor: number | null;
+  onChange: (valor: number | null) => void;
 }) {
+  const sinDato = valor === null;
   return (
     <div className="grupo">
-      <label htmlFor={etiqueta}>
-        {etiqueta}: <strong>{valor.toFixed(2)}</strong>
+      <label className="casilla">
+        <input
+          type="checkbox"
+          checked={sinDato}
+          onChange={(e) => onChange(e.target.checked ? null : (min + max) / 2)}
+        />
+        Sin dato registrado (datos faltantes)
+      </label>
+      <label htmlFor={variable}>
+        {etiqueta}: <strong>{sinDato ? "—" : valor.toFixed(1)}</strong>
       </label>
       <input
-        id={etiqueta}
+        id={variable}
         type="range"
-        min={0}
-        max={10}
-        step={0.5}
-        value={valor}
-        disabled={deshabilitado}
+        min={min}
+        max={max}
+        step={max > 10 ? 1 : 0.5}
+        value={valor ?? (min + max) / 2}
+        disabled={sinDato}
         onChange={(e) => onChange(Number(e.target.value))}
       />
     </div>
