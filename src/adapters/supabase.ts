@@ -63,6 +63,8 @@ export async function guardarEvaluacion(resultado: Resultado): Promise<EstadoGua
   }
 
   const { error } = await supabase.from("evaluaciones").insert({
+    // Columna heredada NOT NULL: se usa un identificador de ejecución, sin datos personales.
+    id_caso: `EJEC-${Date.now().toString(36)}`,
     emergencia: resultado.emergencia,
     estado: resultado.estado,
     categoria_salida: resultado.categoria_salida,
