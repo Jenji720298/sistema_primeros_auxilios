@@ -146,14 +146,6 @@ export function CasoForm() {
             })}
           </div>
           <div className="columna">
-            <label className="casilla">
-              <input
-                type="checkbox"
-                checked={caso.fuera_de_alcance}
-                onChange={(e) => actualizar("fuera_de_alcance", e.target.checked)}
-              />
-              Caso fuera del alcance informativo (RF7)
-            </label>
             <p className="advertencia">{KNOWLEDGE.aviso_permanente}</p>
           </div>
         </div>
